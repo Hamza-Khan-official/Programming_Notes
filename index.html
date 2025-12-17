@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Asynchronous Notes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        h3 {
+            margin-top: 20px;
+        }
+        .example {
+            background-color: #eaf2f8;
+            padding: 10px 15px;
+            border-left: 5px solid #3498db;
+            margin: 10px 0;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .code {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: "Courier New", monospace;
+        }
+        .highlight {
+            background-color: #f1c40f;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .note {
+            background-color: #d5f5e3;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 5px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Asynchronous Programming Notes</h1>
+
+    <h2>Difference: Synchronous vs Asynchronous</h2>
+    <h3>Synchronous</h3>
+    <p>Synchronous programming mein code ek time par ek hi kaam karta hai aur har next step, previous step ke complete hone ka wait karta hai.</p>
+    <div class="example">
+        <strong>Example:</strong> Bilkul us dukan jaisa hai jahan dukandar ek time par sirf ek customer ko serve karta hai, jab tak wo complete na ho, doosra wait karta hai.
+    </div>
+
+    <h3>Asynchronous</h3>
+    <p>Asynchronous programming mein time lene wale kaam background mein chalay jate hain aur program bina wait kiye aage chalta rehta hai.</p>
+    <div class="example">
+        <strong>Example:</strong> Bilkul restaurant jaisa hai jahan waiter multiple orders le leta hai aur jis ka order ready hota hai usay deliver kar deta hai, bina baqi orders ko roke.
+    </div>
+
+    <h2>Types of Asynchronous Programming in JavaScript</h2>
+
+    <h3>1) Callback Functions</h3>
+    <ul>
+        <li>Sabse pehla aur basic tareeqa.</li>
+        <li>Function ko argument ke tor par pass karte hain aur kaam complete hone par call karte hain.</li>
+        <li>Problem: Agar nested callbacks ho jayein → Callback Hell.</li>
+    </ul>
+
+    <h3>2) Promises</h3>
+    <ul>
+        <li>Callback ka modern replacement.</li>
+        <li>Future result ka wada (resolve/reject) deta hai.</li>
+        <li>.then() aur .catch() se handle karte hain.</li>
+        <li>Readable aur structured flow deta hai.</li>
+    </ul>
+
+    <div class="note">
+        <strong>Promise States:</strong>
+        <ul>
+            <li>Pending</li>
+            <li>Fulfilled</li>
+            <li>Rejected</li>
+        </ul>
+        <p>Fayda: Nested callbacks se bachata hai aur flow readable rakhta hai.</p>
+    </div>
+
+    <h3>3) Async / Await</h3>
+    <ul>
+        <li>Promise ka clean aur readable version.</li>
+        <li>Code synchronous jaisa lagta hai, lekin andar se asynchronous hi hai.</li>
+        <li>try/catch error handling ke liye use hota hai.</li>
+    </ul>
+
+    <h3>Extra / Advanced Approaches (Optional)</h3>
+    <ul>
+        <li>Event Listeners / Event Loop</li>
+        <li>Web APIs (setTimeout, setInterval, fetch)</li>
+        <li>Observables / Reactive Programming (RxJS, Advanced, Framework based)</li>
+    </ul>
+
+    <h2>.then() / .catch()</h2>
+    <h3>.then()</h3>
+    <p>Jab Promise successfully complete ho jaye, to kya kaam karna hai, wo .then() batata hai.</p>
+    <div class="example">
+        <strong>Example:</strong> "Agar order aa gaya ho, to khana serve kar do."
+    </div>
+
+    <h3>.catch()</h3>
+    <p>Agar Promise fail ho jaye, to error ka kya karna hai, wo .catch() batata hai.</p>
+    <div class="example">
+        <strong>Example:</strong> "Agar order cancel ho jaye, to customer ko bata do."
+    </div>
+
+    <h2>Callback Function</h2>
+    <p>Callback function wo function hota hai jo kisi doosre function ko argument ke tor par diya jata hai aur baad mein call hota hai.</p>
+    <div class="example">
+        <strong>Real Life Example:</strong> "Ye kaam kar do, jab complete ho jaye to mujhe bata dena." <br>
+        "Mujhe bata dena" = callback
+    </div>
+
+    <div class="note">
+        <strong>Key Points:</strong>
+        <ul>
+            <li>Har callback async nahi hota.</li>
+            <li>Lekin zyada tar async kaam callbacks use karta hai.</li>
+            <li>Callbacks JS async ka pehla solution thay.</li>
+        </ul>
+    </div>
+
+</body>
+</html>
